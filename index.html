@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Ghost Hunter</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+</head>
+<body>
+
+<div class="app">
+    <div class="header">GHOST HUNTER</div>
+
+    <div class="content">
+        <div id="scanner" class="page active">
+            <div class="card">
+                <div class="label">ACTIVITY</div>
+                <div class="value" id="activityText">0%</div>
+                <div class="bar"><div id="barFill"></div></div>
+            </div>
+
+            <div class="card">
+                <div class="label">COMPASS</div>
+                <div class="value" id="compass">---</div>
+            </div>
+
+            <div class="card">
+                <div class="label">LOCATION</div>
+                <div class="value" id="location">---</div>
+            </div>
+
+            <div class="card">
+                <canvas id="graph" width="300" height="120"></canvas>
+            </div>
+
+            <button class="btn" id="btnScan">START SCAN</button>
+        </div>
+
+        <div id="mapPage" class="page">
+            <div id="map"></div>
+        </div>
+
+        <div id="cameraPage" class="page">
+            <div class="video-container">
+                <video id="video" autoplay playsinline></video>
+            </div>
+            <button class="btn" id="btnCapture">CAPTURE</button>
+        </div>
+
+        <div id="spirit" class="page">
+            <div class="big" id="spiritText">...</div>
+            <div class="card">
+                <div class="label">HISTORY</div>
+                <div id="history"></div>
+            </div>
+            <button class="btn" id="btnSummon">SUMMON</button>
+        </div>
+
+        <div id="evidence" class="page">
+            <div class="card">
+                <div class="label">LOGS</div>
+                <div id="log"></div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="tabs">
+        <button data-target="scanner" class="tab-btn active">Scan</button>
+        <button data-target="mapPage" class="tab-btn">Map</button>
+        <button data-target="cameraPage" class="tab-btn">Cam</button>
+        <button data-target="spirit" class="tab-btn">Spirit</button>
+        <button data-target="evidence" class="tab-btn">Evidence</button>
+    </nav>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
